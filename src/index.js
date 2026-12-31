@@ -14,11 +14,7 @@ const publicPath = fileURLToPath(new URL("../public/", import.meta.url));
 // Wisp Configuration: Refer to the documentation at https://www.npmjs.com/package/@mercuryworkshop/wisp-js
 
 logging.set_level(logging.NONE);
-Object.assign(wisp.options, {
-	allow_udp_streams: false,
-	hostname_blacklist: [/example\.com/],
-	dns_servers: ["1.1.1.3", "1.0.0.3"],
-});
+Object.assign(wisp.options, { allow_udp_streams: false, allow_private_ips: false, allow_loopback_ips: false, allow_direct_ip: false, port_whitelist: [80, 443] });
 
 const fastify = Fastify({
 	serverFactory: (handler) => {
@@ -92,5 +88,5 @@ if (isNaN(port)) port = 8080;
 
 fastify.listen({
 	port: port,
-	host: "0.0.0.0",
+	host: process.env.HOST || "127.0.0.1",
 });
